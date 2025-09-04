@@ -1,13 +1,15 @@
-
-import { DUMMY_NEWS } from "@/dummy-news";
 import NewsList from "@/components/news-list";
+import { getAllNews } from "@/lib/news";
 
-export default function NewsListPage() {
+export default async function NewsListPage() {
+  
+  const news = await getAllNews();
+
   return (
     <>
       <h1>News page</h1>
       <ul className="news-list">
-        <NewsList news={DUMMY_NEWS} />
+        <NewsList news={news} />
       </ul>
     </>
   );
